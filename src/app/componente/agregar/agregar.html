@@ -1,0 +1,63 @@
+<p>agregar works!</p>
+
+
+
+<h1>Formulario Para Agregar</h1>
+
+<form class="row g-3" [formGroup]="calcForm"(ngSubmit)="enviarDatosPost()">
+  <div class="col-md-6">
+    <label for="input1" class="form-label" >codigo Yacimiento (AA-AA999)</label>
+    <input type="text" class="form-control" id="input1" formControlName="codigoYacimiento" required>
+  </div>
+
+
+
+  <!--ubicacion-->
+  <div class="col-md-6">
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Ubicación</mat-label>
+      <select matNativeControl formControlName="ubicacion" required>
+        <option value="" disabled selected>Seleccione una ubicación</option>
+        @for (dir of ubicaciones; track dir) {
+          <option [value]="dir">{{ dir }}</option>
+        }
+      </select>
+    </mat-form-field>
+  </div>
+
+
+  <div class="col-12">
+    <label for="input3" class="form-label">Profundidad)</label>
+    <input type="number" class="form-control" id="input3" placeholder="ej 12,500" formControlName="profundidad" required >
+  </div>
+  <div class="col-12">
+    <label for="input4" class="form-label">Fecha inicio Operacion</label>
+    <input type="date" class="form-control" id="input4" formControlName="fecha_inicio_operacion" required>
+  </div>
+  <div class="col-md-6">
+    <label for="input5" class="form-label">Fecha inicio Extraccion</label>
+    <input type="date" class="form-control" id="input5" formControlName="fecha_inicio_extraccion" required>
+  </div>
+
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary" [disabled]="calcForm.invalid">Agregar</button>
+  </div>
+
+
+
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

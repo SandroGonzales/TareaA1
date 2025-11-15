@@ -1,0 +1,63 @@
+
+<h1>Lista completa</h1>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+  <ng-container matColumnDef="idPozo">
+    <th mat-header-cell *matHeaderCellDef> ID Pozo. </th>
+    <td mat-cell *matCellDef="let element"> {{element.idPozo}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="codigoYacimiento">
+    <th mat-header-cell *matHeaderCellDef> Codigo del Yacimiento </th>
+    <td mat-cell *matCellDef="let element"> {{element.codigoYacimiento}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="ubicacion">
+    <th mat-header-cell *matHeaderCellDef> Ubicación </th>
+    <td mat-cell *matCellDef="let element"> {{element.ubicacion}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="profundidad">
+    <th mat-header-cell *matHeaderCellDef> Profundidad </th>
+    <td mat-cell *matCellDef="let element"> {{element.profundidad}} </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="fecha_inicio_operacion">
+    <th mat-header-cell *matHeaderCellDef> Fecha Inicio de Operación </th>
+    <td mat-cell *matCellDef="let element"> {{element.fecha_inicio_operacion|date:'dd/MM/yyy'}} </td><!--si se trata de mostrar un LocalDateTime se añade ademas HH:mm:ss-->
+  </ng-container>
+
+
+  <ng-container matColumnDef="fecha_inicio_extraccion">
+    <th mat-header-cell *matHeaderCellDef> Fecha Inicio de Extracción </th>
+    <td mat-cell *matCellDef="let element"> {{element.fecha_inicio_extraccion|date:'dd/MM/yyy'}} </td><!--si se trata de mostrar un LocalDateTime se añade ademas HH:mm:ss-->
+  </ng-container>
+
+
+
+
+
+
+
+  <!--Columna con el boton eliminar que se generara en cada fila de datos-->
+  <ng-container matColumnDef="ELIMINAR">
+    <th mat-header-cell *matHeaderCellDef> </th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-button color="warn" (click)="eliminar(element.idPozo)">Eliminar</button>
+    </td>
+  </ng-container>
+
+
+
+
+
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+<mat-paginator [pageSizeOptions]="[4, 7, 10]" showFirstLastButtons aria-label="n* de elementos por pagina"> </mat-paginator><!--usa el import matpaginator en el .ts-->
+<br>
+<a [routerLink]="'/agr'"><button>Agregar una nuevo pozo</button></a>
+<!---------------------------------------------------------------------------------------------------------------------------->
+
